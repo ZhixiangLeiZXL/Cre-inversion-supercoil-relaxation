@@ -1,22 +1,27 @@
 # Monte Carlo simulation
 
-The Fortran sources and makefile accompany an example input, `Unknot_260_m24.sim`, for a 260-segment unknot with ΔLk = −24.
+This directory contains Fortran source files and an example input file for the Monte Carlo simulations of DNA conformations described in the manuscript.
 
-## Build status
+## Files
 
-This copy is incomplete. The supplied `monte` target requires GNU Fortran and the following HOMFLY files that are missing from this distribution.
+| File | Description |
+|---|---|
+| `monte.f90` | Main Monte Carlo simulation program. |
+| `fwlc.f90` | DNA chain model and simulation routines. |
+| `forfun.f90` | Supporting numerical and geometric routines. |
+| `makefile` | Compilation instructions. |
+| `Unknot_260_m24.sim` | Example input for an unknotted DNA chain with 260 segments and ΔLk = −24. |
 
-- `cross.c`, `homfly1_21.c`, `polynomesAZ.c`
-- `cross.h`, `polynomesAZ.h`, `ScoilHOMFLY.h`
+## Dependencies
 
-The makefile also copies the executable to `../bin`. Its default target builds additional Python modules, including one requiring `fbp.f90`.
+Compilation of `monte` requires GNU Fortran and additional HOMFLY source and header files, which are not included in this repository.
 
-## Example invocation
+## Example usage
 
-With a working `monte` executable on the PATH, run the following from the input directory.
+With the `monte` executable available on the system PATH, run:
 
-```sh
+```bash
 monte Unknot_260_m24.sim -traj Unknot_260_m24.traj -erg Unknot_260_m24.erg -alex -v
 ```
 
-The input requests 200,000 saved configurations at intervals of 1,000 steps.
+The example simulation saves 200,000 configurations at intervals of 1,000 Monte Carlo steps.
